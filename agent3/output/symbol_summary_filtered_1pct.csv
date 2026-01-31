@@ -1,0 +1,227 @@
+symbol,total_brokers,total_shares,avg_float_pct,max_float_pct,top_broker
+BHL,13,8579641,1.8052076923076923,3.4784,Sani Securities Company Ltd.
+MKJC,13,906678,1.8533307692307692,3.2115,Online Securities Pvt. Ltd.
+UMRH,11,1467093,2.756390909090909,10.2594,Shree Krishna Securities Ltd.
+BNT,10,21438,1.9216199999999999,3.6249,Agrawal Securities (PVT) Ltd.
+VLUCL,10,471505,2.5157,8.7762,ABC Securities Private Limited
+UNHPL,9,1417448,2.0999222222222222,4.6789,Sri Hari Securities Pvt. Ltd.
+BHPL,8,306390,1.53195,1.6866,Naasa Securities Co. Ltd.
+MFIL,8,939445,1.7731625,3.5527,Roadshow securities limited
+NFS,8,1110844,4.570925,13.7476,Linch Stock Market Ltd.
+SAPDBL,8,1241876,4.3019,16.4034,Hatemalo Financial Services Private Limited
+TAMOR,8,577619,1.444425,1.9635,Deevyaa Securities & Stock House Pvt. Ltd
+ALBSL,7,459012,2.5136142857142856,4.8891,Sewa Securities Pvt. Ltd.
+BBC,7,26655,5.166,23.3225,Naasa Securities Co. Ltd.
+CORBL,7,803275,7.285928571428572,35.3599,Hatemalo Financial Services Private Limited
+CYCL,7,150090,2.476257142857143,6.3456,Dakshinkali Investment & Securities Pvt. Ltd.
+GRDBL,7,968110,4.585671428571429,14.6721,Hatemalo Financial Services Private Limited
+LBBL,7,2320371,1.866857142857143,3.2482,Imperial Securities Company Pvt. Ltd.
+MKHL,7,622174,5.930114285714286,15.6794,MILKY WAY SHARE BROKER COMPANY LTD 
+MLBBL,7,117549,1.6409285714285715,3.2535,Naasa Securities Co. Ltd.
+MPFL,7,414158,1.9788000000000001,4.7662,Nabil Stock Dealer Ltd.
+ULBSL,7,107569,4.021385714285715,9.0712,Dipshikha Dhitopatra Karobar Co. Pvt Ltd.
+AKJCL,6,4533391,3.77785,8.3683,Naasa Securities Co. Ltd.
+BFC,6,545951,2.554733333333333,7.8988,Sharepro Securities Private Limited
+BGWT,6,166744,2.7874,8.0494,KALASH STOCK MARKET PVT. LTD.
+GMFBS,6,47948,1.62895,3.0721,KALASH STOCK MARKET PVT. LTD.
+HDL,6,1865423,2.0071333333333334,2.5911,Sani Securities Company Ltd.
+HLBSL,6,212694,2.1210166666666668,4.1605,Sharepro Securities Private Limited
+IHL,6,271357,3.0907,8.8021,Aakashbhairab Securities Ltd.
+ILBS,6,244100,2.51655,5.2551,Sipla Securities Private Limited
+NWCL,6,217752,2.6932833333333335,8.4441,Nabil Stock Dealer Ltd.
+RADHI,6,2855312,2.5877499999999998,5.0402,Aakashbhairab Securities Ltd.
+SARBTM,6,759733,2.013533333333333,4.856,Miyo Securities Pvt Ltd
+SHLB,6,51203,2.167316666666667,3.5886,Sagarmatha Securities Private Limited
+SIFC,6,482830,1.6422833333333333,2.9259,Sani Securities Company Ltd.
+SINDU,6,521348,3.18105,5.9665,Sumeru Securities Pvt. Ltd.
+SLBSL,6,55675,1.7899833333333333,3.2257,Online Securities Pvt. Ltd.
+SMFBS,6,63480,2.1473333333333335,4.4629,Dynamic Money Managers Securities Pvt. Ltd.
+SMJC,6,854100,3.207383333333333,7.709,Sharepro Securities Private Limited
+ULHC,6,284600,2.106733333333333,5.3612,Hatemalo Financial Services Private Limited
+USHL,6,95369,2.49485,9.0452,Linch Stock Market Ltd.
+ANLB,5,116755,9.134540000000001,33.7021,Capital Max Securities Ltd
+AVYAN,5,146546,3.00606,4.9248,KALASH STOCK MARKET PVT. LTD.
+BNHC,5,313217,1.56608,3.0418,Naasa Securities Co. Ltd.
+CFCL,5,378878,1.6378,2.2166,Infinity Securities Limited
+CKHL,5,197478,4.03306,8.1681,MILKY WAY SHARE BROKER COMPANY LTD 
+EDBL,5,1009162,3.29602,6.0109,Sharepro Securities Private Limited
+FMDBL,5,1689421,5.12734,21.2072,Naasa Securities Co. Ltd.
+GFCL,5,340950,1.4708999999999999,2.9509,Miyo Securities Pvt Ltd
+GILB,5,137801,1.41706,2.4806,Capital Max Securities Ltd
+HDHPC,5,2485420,1.7753,2.2394,Aryatara Investment & Securities
+HPPL,5,868327,1.63002,2.7978,Kohinoor Investment & Securities Pvt. Ltd.
+ICFC,5,397444,1.37074,2.1815,Sharepro Securities Private Limited
+JFL,5,809297,4.78404,13.5315,Linch Stock Market Ltd.
+MAKAR,5,385472,4.912459999999999,9.5705,Sharepro Securities Private Limited
+MANDU,5,195854,2.77056,4.4437,Agrawal Securities (PVT) Ltd.
+MHCL,5,296605,2.2185,3.8289,Sharepro Securities Private Limited
+MKCL,5,122435,1.6696,3.0227,Sri Hari Securities Pvt. Ltd.
+MMKJL,5,131565,1.7435,3.1075,Nabil Stock Dealer Ltd.
+NADEP,5,226557,3.1093,7.7714,Sharepro Securities Private Limited
+PFL,5,384909,1.77778,2.5116,Vision Securities Pvt. Ltd
+RAWA,5,209996,5.69646,20.5005,SUN SECURITIES PVT LTD
+SMB,5,37558,1.86752,3.9281,Sani Securities Company Ltd.
+SMH,5,76540,2.9197,5.7685,Dynamic Money Managers Securities Pvt. Ltd.
+SPC,5,552610,2.21044,4.2422,Elite Stock House Limited
+SPDL,5,904196,1.35884,2.4578,Property Wiard Limited
+SPIL,5,850409,1.23678,1.6417,Online Securities Pvt. Ltd.
+SWBBL,5,472148,1.79866,2.4085,Kohinoor Investment & Securities Pvt. Ltd.
+VLBS,5,261223,2.73814,4.782,Imperial Securities Company Pvt. Ltd.
+AHL,4,56423,1.713525,2.7641,Sri Hari Securities Pvt. Ltd.
+BARUN,4,533684,1.2156,1.4463,Aryatara Investment & Securities
+CHDC,4,1065342,2.575175,4.4831,Sumeru Securities Pvt. Ltd.
+DHPL,4,514022,4.8676,12.6103,KALASH STOCK MARKET PVT. LTD.
+GHL,4,1485367,2.25055,4.2056,Sumeru Securities Pvt. Ltd.
+GUFL,4,251745,1.47975,1.9362,Sani Securities Company Ltd.
+IGI,4,968061,1.630425,2.4358,Shree Krishna Securities Ltd.
+KBSH,4,14226,2.4610250000000002,4.4522,Imperial Securities Company Pvt. Ltd.
+KDL,4,125692,2.82755,5.6864,Nabil Stock Dealer Ltd.
+LEC,4,1393427,1.5482500000000001,2.4485,Pragyan Securities (PVT) Ltd.
+LLBS,4,204730,3.862875,10.9437,Dakshinkali Investment & Securities Pvt. Ltd.
+MLBS,4,21498,1.3649499999999999,1.8926,Naasa Securities Co. Ltd.
+NABBC,4,380556,6.6365,9.5211,Sipla Securities Private Limited
+OHL,4,323265,2.2742750000000003,4.6493,ABC Securities Private Limited
+OMPL,4,104449,1.4506999999999999,2.3588,Elite Stock House Limited
+PROFL,4,226893,1.364925,1.6012,Dynamic Money Managers Securities Pvt. Ltd.
+RBCL,4,19661,1.502375,1.9782,Cristal Kanchanjanga Securites Pvt. Ltd.
+SFCL,4,305727,2.29715,3.4936,Sani Securities Company Ltd.
+SHEL,4,2390295,1.962475,3.9639,Sani Securities Company Ltd.
+SPL,4,127150,5.58685,14.5835,MILKY WAY SHARE BROKER COMPANY LTD 
+SSHL,4,1055206,1.422775,1.4798,Primo Securities (PVT) Ltd.
+TVCL,4,355988,3.45945,5.8282,Nepal Stock House (PVT) Ltd.
+UMHL,4,3918207,7.9606,28.0529,Capital Max Securities Ltd
+UNLB,4,39372,1.3802,1.6605,ABC Securities Private Limited
+ACLBSL,3,101724,2.3089,4.2423,Dakshinkali Investment & Securities Pvt. Ltd.
+API,3,3361695,1.8442666666666667,2.495,Dynamic Money Managers Securities Pvt. Ltd.
+BPCL,3,1267341,1.2392,1.4062,SUN SECURITIES PVT LTD
+CITY,3,220859,2.5450333333333335,5.5889,Nabil Stock Dealer Ltd.
+DDBL,3,650505,2.1532666666666667,3.8,Dakshinkali Investment & Securities Pvt. Ltd.
+FOWAD,3,156008,1.4494,1.5949,Deevyaa Securities & Stock House Pvt. Ltd
+GLBSL,3,22284,1.7396333333333334,2.4387,Sri Hari Securities Pvt. Ltd.
+GMFIL,3,245773,1.6982333333333333,2.6353,Opal Securities Investment (PVT) Ltd.
+HIMSTAR,3,61304,1.8261666666666665,2.2449,Trishakti Securities Public Limited
+JOSHI,3,382788,2.082133333333333,2.3925,Sani Securities Company Ltd.
+JSLBB,3,79187,3.4485333333333337,8.0555,Imperial Securities Company Pvt. Ltd.
+KMCDB,3,72789,1.5249,2.2549,Vision Securities Pvt. Ltd
+MBL,3,1909420,1.0747,1.1345,South Asian Bulls Pvt. Ltd.
+MDB,3,595237,3.3269333333333333,7.7747,Dakshinkali Investment & Securities Pvt. Ltd.
+MSHL,3,223033,8.814366666666666,11.5346,SUN SECURITIES PVT LTD
+MSLB,3,178235,5.110733333333333,12.507,Dynamic Money Managers Securities Pvt. Ltd.
+NHDL,3,493838,3.8903000000000003,5.679,Cristal Kanchanjanga Securites Pvt. Ltd.
+NMFBS,3,186678,1.5749333333333333,2.3928,Dynamic Money Managers Securities Pvt. Ltd.
+NRM,3,149799,1.1949,1.3233,Imperial Securities Company Pvt. Ltd.
+NTC,3,763320,1.6669333333333334,1.9626,Online Securities Pvt. Ltd.
+PPL,3,742445,2.6080666666666668,5.4473,Capital Max Securities Ltd
+RLFL,3,289736,1.7575333333333334,2.6173,Shree Krishna Securities Ltd.
+RNLI,3,688358,1.4717666666666667,1.9797,Cristal Kanchanjanga Securites Pvt. Ltd.
+RSDC,3,223156,1.4680666666666666,2.0459,Capital Max Securities Ltd
+SAGAR,3,130192,2.9888,3.189,Linch Stock Market Ltd.
+SAIL,3,245641,2.5097,3.4135,Nagarik Stock Dealer 
+SBI,3,1567091,1.5361,1.8226,Secured Securities Ltd.
+SGIC,3,464859,1.4708333333333334,1.5697,J.F. Securites (PVT) Ltd.
+SHPC,3,4531397,4.0408333333333335,8.9413,Imperial Securities Company Pvt. Ltd.
+SLBBL,3,214270,1.6274666666666666,2.5082,Sunrise Securities Limited
+SMHL,3,954495,14.022599999999999,36.1483,Sharepro Securities Private Limited
+SRLI,3,926175,1.2563333333333333,1.5581,Sani Securities Company Ltd.
+SWASTIK,3,10801,1.5585666666666667,2.2333,Siprabi Securities Pvt. Ltd.
+WNLB,3,13090,1.7245,2.9737,Naasa Securities Co. Ltd.
+BANDIPUR,2,149537,1.27575,1.5274,Imperial Securities Company Pvt. Ltd.
+BEDC,2,54463,1.7852000000000001,2.1711,Dipshikha Dhitopatra Karobar Co. Pvt Ltd.
+CGH,2,526556,1.6344500000000002,2.0173,Nepal Stock House (PVT) Ltd.
+CHL,2,201544,1.30205,1.4604,Capital Max Securities Ltd
+DLBS,2,14638,1.71305,2.2785,Dipshikha Dhitopatra Karobar Co. Pvt Ltd.
+DORDI,2,628346,1.49665,1.9315,ABC Securities Private Limited
+EBL,2,2651420,2.3698,3.6143,Imperial Securities Company Pvt. Ltd.
+GBIME,2,5079975,1.36555,1.6606,ABC Securities Private Limited
+GCIL,2,311923,1.5712,2.0753,Nabil Stock Dealer Ltd.
+HATHY,2,107847,1.3855,1.4002,Trisul Securities & Invt. Ltd.
+HRL,2,782391,1.2243499999999998,1.2563,Dakshinkali Investment & Securities Pvt. Ltd.
+ILI,2,598862,1.9962,2.0068,Nabil Stock Dealer Ltd.
+JHAPA,2,32484,1.70885,2.2737,Sumeru Securities Pvt. Ltd.
+KKHC,2,235150,1.3277999999999999,1.4615,Naasa Securities Co. Ltd.
+KPCL,2,285240,1.4271500000000001,1.5343,Nabil Stock Dealer Ltd.
+KSBBL,2,810937,2.14265,3.2111,Cristal Kanchanjanga Securites Pvt. Ltd.
+MEHL,2,112384,2.18085,2.8154,Aryatara Investment & Securities
+MEL,2,207168,1.63985,1.9368,Agrawal Securities (PVT) Ltd.
+MEN,2,931397,1.4911,1.7591,ABC Securities Private Limited
+MERO,2,499328,4.1371,6.9573,Sani Securities Company Ltd.
+MHL,2,171731,1.3276,1.4795,Linch Stock Market Ltd.
+MLBSL,2,21290,1.2231999999999998,1.4212,Vision Securities Pvt. Ltd
+NBL,2,2639138,1.8327499999999999,1.9717,Sundhara Securities Limited
+NESDO,2,23345,1.2328000000000001,1.369,Creative Securities Pvt Ltd
+NGPL,2,984587,1.2663,1.3587,INDEX SECURITIES LIMITED
+NICA,2,2010135,1.375,1.5482,Naasa Securities Co. Ltd.
+NIFRA,2,3258148,1.8855,2.0483,Agrawal Securities (PVT) Ltd.
+NIMB,2,3343393,2.3836,3.0005,Naasa Securities Co. Ltd.
+NLG,2,2097709,8.02345,13.6357,Bhrikuti Stock Broking Co. Pvt. Ltd.
+NRIC,2,7988007,18.598,19.0108,Agrawal Securities (PVT) Ltd.
+NUBL,2,383001,1.42495,1.483,Online Securities Pvt. Ltd.
+PMLI,2,347359,2.1345,2.1363,Imperial Securities Company Pvt. Ltd.
+PURE,2,90793,2.8373,3.3534,Miyo Securities Pvt Ltd
+RFPL,2,351201,1.2543000000000002,1.2652,MILKY WAY SHARE BROKER COMPANY LTD 
+SADBL,2,908894,2.4838,3.6815,Dakshinkali Investment & Securities Pvt. Ltd.
+SALICO,2,474815,1.8474,2.0233,Online Securities Pvt. Ltd.
+SANIMA,2,2492035,1.8723,2.4444,Dakshinkali Investment & Securities Pvt. Ltd.
+SANVI,2,169582,2.23715,2.7947,Imperial Securities Company Pvt. Ltd.
+SCB,2,1014143,1.83745,2.2536,Sundhara Securities Limited
+SHINE,2,621642,1.2631000000000001,1.2661,Dynamic Money Managers Securities Pvt. Ltd.
+SNLI,2,527552,1.6643500000000002,2.3191,Shree Krishna Securities Ltd.
+SONA,2,324655,1.40455,1.7457,Nabil Stock Dealer Ltd.
+STC,2,202210,4.0036499999999995,6.4072,Sewa Securities Pvt. Ltd.
+TPC,2,204934,1.28085,1.3938,Dakshinkali Investment & Securities Pvt. Ltd.
+TSHL,2,50167,3.4647,5.5423,SUN SECURITIES PVT LTD
+USLB,2,31845,1.7158000000000002,2.2427,Trisul Securities & Invt. Ltd.
+ADBL,1,944717,1.3477,1.3477,Sundhara Securities Limited
+AHPC,1,424244,1.05,1.05,Aryatara Investment & Securities
+AKPL,1,808062,2.0741,2.0741,Dynamic Money Managers Securities Pvt. Ltd.
+CBBL,1,178409,1.0066,1.0066,Sharepro Securities Private Limited
+CLI,1,194745,1.2983,1.2983,Primo Securities (PVT) Ltd.
+CREST,1,84466,3.754,3.754,Naasa Securities Co. Ltd.
+CZBIL,1,1082687,1.4246,1.4246,Imperial Securities Company Pvt. Ltd.
+DHEL,1,124912,3.1624,3.1624,Capital Max Securities Ltd
+DOLTI,1,48573,3.0588,3.0588,Dakshinkali Investment & Securities Pvt. Ltd.
+GBBL,1,399267,1.3532,1.3532,Sharepro Securities Private Limited
+GBLBS,1,27903,1.0279,1.0279,Sharepro Securities Private Limited
+GLH,1,196779,1.0932,1.0932,Secured Securities Ltd.
+GMLI,1,1172164,52.0962,52.0962,Bhrikuti Stock Broking Co. Pvt. Ltd.
+GVL,1,373738,1.0872,1.0872,Vision Securities Pvt. Ltd
+HEI,1,513328,4.1902,4.1902,Dakshinkali Investment & Securities Pvt. Ltd.
+HIDCL,1,519826,1.0426,1.0426,Aakashbhairab Securities Ltd.
+HLI,1,455622,1.017,1.017,Dynamic Money Managers Securities Pvt. Ltd.
+HURJA,1,473699,2.3924,2.3924,Primo Securities (PVT) Ltd.
+JBLB,1,59564,1.0307,1.0307,Naasa Securities Co. Ltd.
+KBL,1,4690457,3.65,3.65,Naasa Securities Co. Ltd.
+MATRI,1,19320,1.0249,1.0249,Sipla Securities Private Limited
+MCHL,1,16349,1.4869,1.4869,J.F. Securites (PVT) Ltd.
+MKHC,1,37970,1.6144,1.6144,Trishakti Securities Public Limited
+MLBL,1,325484,1.4724,1.4724,Sunrise Securities Limited
+NHPC,1,268321,1.0876,1.0876,Dynamic Money Managers Securities Pvt. Ltd.
+NICL,1,233717,1.8666,1.8666,Nepal Stock House (PVT) Ltd.
+NIL,1,118176,1.0977,1.0977,Agrawal Securities (PVT) Ltd.
+NLIC,1,527959,1.1365,1.1365,Imperial Securities Company Pvt. Ltd.
+NMIC,1,213387,9.4839,9.4839,Bhrikuti Stock Broking Co. Pvt. Ltd.
+NMLBBL,1,170595,2.5159,2.5159,Dynamic Money Managers Securities Pvt. Ltd.
+NRN,1,3535860,19.6642,19.6642,Naasa Securities Co. Ltd.
+PHCL,1,1049209,3.2788,3.2788,Sharepro Securities Private Limited
+PPCL,1,677354,7.0374,7.0374,Dynamic Money Managers Securities Pvt. Ltd.
+PRIN,1,109912,1.3187,1.3187,Sharepro Securities Private Limited
+PRVU,1,1845346,1.5997,1.5997,Naasa Securities Co. Ltd.
+RHGCL,1,129780,1.0589,1.0589,Nepal Investment And Securities Trading Private Limited
+RHPL,1,1044625,1.5268,1.5268,Naasa Securities Co. Ltd.
+RIDI,1,466202,2.0066,2.0066,Aryatara Investment & Securities
+SAHAS,1,834894,1.8254,1.8254,Shree Krishna Securities Ltd.
+SBL,1,1084447,1.4959,1.4959,Dakshinkali Investment & Securities Pvt. Ltd.
+SHIVM,1,902033,1.6127,1.6127,Dynamic Money Managers Securities Pvt. Ltd.
+SHL,1,451249,1.2387,1.2387,Imperial Securities Company Pvt. Ltd.
+SICL,1,257710,1.6974,1.6974,Imperial Securities Company Pvt. Ltd.
+SJLIC,1,264443,1.0768,1.0768,Dynamic Money Managers Securities Pvt. Ltd.
+SKBBL,1,251227,1.6996,1.6996,Sharepro Securities Private Limited
+SMATA,1,21556,1.0879,1.0879,Sani Securities Company Ltd.
+SPHL,1,34370,1.1457,1.1457,Sani Securities Company Ltd.
+SYPNL,1,112060,2.1416,2.1416,Shree Krishna Securities Ltd.
+TRH,1,428331,3.1569,3.1569,Sharepro Securities Private Limited
+TTL,1,73478,1.8499,1.8499,KALASH STOCK MARKET PVT. LTD.
+UAIL,1,590958,5.2209,5.2209,Cristal Kanchanjanga Securites Pvt. Ltd.
+UNL,1,2390,1.73,1.73,Vision Securities Pvt. Ltd
+UPCL,1,267436,1.0761,1.0761,Agrawal Securities (PVT) Ltd.
+USHEC,1,200244,1.4833,1.4833,Vision Securities Pvt. Ltd

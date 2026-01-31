@@ -1,0 +1,2 @@
+filter_criteria,total_positive_positions,filtered_positions,filter_retention_rate,unique_brokers_filtered,unique_symbols_filtered
+float_pct > 1%,12805,774,6.04,76,226

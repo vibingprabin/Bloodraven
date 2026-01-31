@@ -1,0 +1,77 @@
+brokerId,brokerName,total_positions,total_shares,avg_float_pct,max_float_pct
+42,Sani Securities Company Ltd.,48,9135889,1.9827395833333334,6.9573
+77,Nabil Stock Dealer Ltd.,40,3807779,2.325935,8.4441
+65,Sharepro Securities Private Limited,37,8674240,3.570718918918919,36.1483
+58,Naasa Securities Co. Ltd.,36,21494950,3.8402194444444446,23.3225
+33,Dakshinkali Investment & Securities Pvt. Ltd.,33,7380734,3.2410242424242424,10.9437
+45,Imperial Securities Company Pvt. Ltd.,33,12860651,2.431657575757576,8.9413
+44,Dynamic Money Managers Securities Pvt. Ltd.,28,8600579,2.420025,12.507
+62,Capital Max Securities Ltd,25,5826525,4.614796,33.7021
+17,ABC Securities Private Limited,24,6762211,2.5828375,10.1508
+34,Vision Securities Pvt. Ltd,23,3380964,1.547113043478261,2.777
+49,Online Securities Pvt. Ltd.,23,3764539,1.825691304347826,4.236
+6,Agrawal Securities (PVT) Ltd.,22,8025526,2.5931954545454543,19.0108
+28,Shree Krishna Securities Ltd.,21,8827551,3.397104761904762,10.2594
+57,Aryatara Investment & Securities,19,3876554,1.6990894736842106,2.9618
+39,Sumeru Securities Pvt. Ltd.,18,3104965,3.018483333333333,5.9665
+60,Nagarik Stock Dealer ,17,1083298,1.750735294117647,3.4135
+16,Primo Securities (PVT) Ltd.,14,1672972,1.5459,4.1541
+38,Dipshikha Dhitopatra Karobar Co. Pvt Ltd.,14,1618343,2.5929214285714286,9.0712
+50,Cristal Kanchanjanga Securites Pvt. Ltd.,13,2809914,2.416376923076923,5.679
+64,SUN SECURITIES PVT LTD,13,2611505,4.563230769230769,20.5005
+20,Sipla Securities Private Limited,12,593579,2.6663,9.5211
+35,Kohinoor Investment & Securities Pvt. Ltd.,12,1187210,1.8416833333333333,2.906
+41,Linch Stock Market Ltd.,12,1942670,4.293116666666666,13.7476
+43,South Asian Bulls Pvt. Ltd.,12,1150933,1.5509249999999999,3.2894
+48,Trishakti Securities Public Limited,12,1313033,1.6179666666666668,2.9893
+66,Miyo Securities Pvt Ltd,12,1485109,2.069358333333333,4.856
+14,Nepal Stock House (PVT) Ltd.,11,1574362,2.366290909090909,7.3724
+4,Opal Securities Investment (PVT) Ltd.,10,596986,1.42299,2.6353
+100,Sunrise Securities Limited,9,988439,1.5382222222222222,2.5082
+56,Sri Hari Securities Pvt. Ltd.,8,722952,2.4631875,4.6789
+74,KALASH STOCK MARKET PVT. LTD.,8,685116,4.4082625,12.6103
+29,Trisul Securities & Invt. Ltd.,7,654838,1.6188,2.2663
+32,Premier Securities Company Ltd.,7,608008,1.2687285714285714,1.6156
+53,Investment Management Nepal Pvt. Ltd.,7,238811,1.6599285714285714,3.6821
+54,Sewa Securities Pvt. Ltd.,7,559124,3.4720285714285715,6.4072
+55,Bhrikuti Stock Broking Co. Pvt. Ltd.,7,7192150,13.9456,52.0962
+7,J.F. Securites (PVT) Ltd.,6,486884,3.324316666666667,9.7667
+72,Hatemalo Financial Services Private Limited,6,1741974,12.47305,35.3599
+80,Indira securities pvt. ltd,6,283931,1.29785,1.7579
+46,Kalika Securities Pvt. Ltd.,5,326151,2.6083600000000002,4.3745
+52,Sundhara Securities Limited,5,3625183,1.70332,2.2536
+67,Property Wiard Limited,5,416783,1.36196,2.4578
+70,Infinity Securities Limited,5,284404,1.5968,2.2166
+84,MILKY WAY SHARE BROKER COMPANY LTD ,5,596475,8.167300000000001,15.6794
+88,Blue Chip Securities Ltd,5,244416,1.3893600000000002,2.4994
+5,Market Securities & Exchange (PVT) Ltd.,4,166051,1.406425,1.9651
+18,Sagarmatha Securities Private Limited,4,450922,1.822175,3.5886
+22,Siprabi Securities Pvt. Ltd.,4,123486,1.5555999999999999,2.2333
+59,Deevyaa Securities & Stock House Pvt. Ltd,4,374805,1.552675,1.9635
+68,Elite Stock House Limited,4,323747,2.3613750000000002,4.2422
+69,INDEX SECURITIES LIMITED,4,691108,2.013975,3.3648
+71,SHUBHAKAMANA SECURITIES PVT. LTD,4,457594,1.577125,1.9028
+10,Pragyan Securities (PVT) Ltd.,3,608254,2.036766666666667,2.4485
+11,Malla & Malla Stock Broking Company Pvt. Limited,3,38685,1.4508666666666667,1.6977
+36,Secured Securities Ltd.,3,830884,1.3822333333333334,1.8226
+40,Creative Securities Pvt Ltd,3,48226,1.9717666666666667,2.6755
+51,Oxford Securities Pvt. Ltd.,3,433375,1.1109,1.1578
+81,Aakashbhairab Securities Ltd.,3,1575506,4.961633333333333,8.8021
+8,Ashutosh Brokerage & Securities (PVT) Ltd.,2,409194,1.05555,1.0618
+13,Thrive Brokerage House Pvt. Ltd,2,22469,1.1406,1.1554
+19,Nepal Investment And Securities Trading Private Limited,2,155016,1.2304499999999998,1.402
+26,Asian Securities Private Ltd.,2,559513,1.2746499999999998,1.4866
+75,NIMB Stock Markets Limited,2,24108,1.1187,1.1788
+87,S.P.S.A. Securities Limited,2,29073,1.73705,2.1498
+92,Roadshow securities limited,2,287439,2.6486,3.5527
+96,Himalayan Securities Limited,2,154324,1.6424,2.051
+1,Kumari Securities Private Limited,1,52901,1.2054,1.2054
+21,Midas Stock Broking Company Private Limited,1,140192,1.0534,1.0534
+63,Himalayan Brokerage Company Limited,1,120137,1.814,1.814
+82,N.M.B. SECURITIES LIMITED,1,36747,1.1263,1.1263
+85,Capital Hub P. Ltd,1,147780,3.4925,3.4925
+86,Stoxkarts Securities Limited,1,12885,1.7476,1.7476
+89,JBNL Securities ltd,1,79470,1.3169,1.3169
+91,C.B.I.L. Securities Limited,1,151728,1.2331,1.2331
+94,K.B.L. Securities Limited ,1,6691,1.3639,1.3639
+99,Prabhu Stock Market Limited,1,123167,1.1222,1.1222
