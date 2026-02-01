@@ -1,0 +1,32 @@
+============================================================
+Broker × Symbol Pivot Matrix Report
+============================================================
+
+Input Data (broker_float_holdings.csv):
+  Total positions: 774
+  Unique brokers: 76
+  Unique symbols: 226
+
+Position Classification:
+  Normal: 500 (64.60%)
+  Significant: 201 (25.97%)
+  Major: 49 (6.33%)
+  Dominant: 24 (3.10%)
+
+Generated Matrices:
+  broker_symbol_float_matrix:
+    Shape: 76 × 226
+    Non-zero cells: 774
+    Density: 4.51%
+
+  broker_symbol_position_matrix:
+    Shape: 76 × 226
+    Non-zero cells: 774
+    Density: 4.51%
+
+  broker_symbol_class_matrix:
+    Shape: 76 × 226
+    Non-zero cells: 274
+    Density: 1.60%
+
+============================================================
