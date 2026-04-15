@@ -123,6 +123,24 @@ class DuckDBConnection:
             )
         """)
 
+        self._main_conn.execute("""
+            CREATE TABLE IF NOT EXISTS daily_features (
+                symbol VARCHAR,
+                trade_date DATE,
+                close_price DOUBLE,
+                vwap DOUBLE,
+                total_volume BIGINT,
+                total_turnover DOUBLE,
+                buy_gini DOUBLE,
+                sell_gini DOUBLE,
+                gini_delta DOUBLE,
+                rebuilt_transactions_count INTEGER,
+                avg_rebuilt_trade_size DOUBLE,
+                wash_trading_pct DOUBLE,
+                PRIMARY KEY (symbol, trade_date)
+            )
+        """)
+
     def get_cursor(self):
         """Get thread-local cursor for query execution"""
         if (
@@ -133,6 +151,71 @@ class DuckDBConnection:
                 raise RuntimeError("DuckDB not initialized. Call initialize() first.")
             self._thread_local.cursor = self._main_conn.cursor()
         return self._thread_local.cursor
+
+    def repair_database(self):
+        if self._db_path:
+            db_path = self._db_path
+            self.close()
+            self.initialize(db_path)
+            self._thread_local = threading.local()
+
+        cursor = self.get_cursor()
+
+        try:
+            cursor.execute(
+                "DELETE FROM trades WHERE contractId IS NULL OR contractQuantity IS NULL"
+            )
+        except Exception:
+            pass
+
+        tables_to_repair = {
+            "trades": "contractId, symbol, trade_date",
+            "brokers": "broker_id",
+            "companies": "symbol",
+            "sharesansar_daily": "Symbol, Date",
+            "daily_features": "symbol, trade_date",
+        }
+
+        for table, pk in tables_to_repair.items():
+            try:
+                res = cursor.execute(
+                    f"SELECT COUNT(*) FROM information_schema.tables WHERE table_name = '{table}'"
+                ).fetchone()
+                if not res or res[0] == 0:
+                    continue
+
+                temp_name = f"temp_repair_{table}"
+                cursor.execute(f"DROP TABLE IF EXISTS {temp_name}")
+                cursor.execute(f"""
+                    CREATE TABLE {temp_name} AS 
+                    SELECT * EXCLUDE(rn) FROM (
+                        SELECT *, ROW_NUMBER() OVER(PARTITION BY {pk}) as rn 
+                        FROM {table}
+                    ) WHERE rn = 1
+                """)
+
+                cursor.execute(f"DROP TABLE {table}")
+            except Exception as e:
+                print(f"Failed to rebuild {table}: {e}")
+                continue
+
+        # Recreate all tables with their PRIMARY KEY constraints
+        self._ensure_schema()
+
+        # Now restore data from temp tables into the recreated tables with PKs
+        for table in tables_to_repair.keys():
+            try:
+                temp_name = f"temp_repair_{table}"
+                res = cursor.execute(
+                    f"SELECT COUNT(*) FROM information_schema.tables WHERE table_name = '{temp_name}'"
+                ).fetchone()
+                if res and res[0] > 0:
+                    # INSERT INTO with PRIMARY KEYs now enforced - ON CONFLICT works
+                    cursor.execute(f"INSERT INTO {table} SELECT * FROM {temp_name}")
+                    cursor.execute(f"DROP TABLE {temp_name}")
+            except Exception as e:
+                print(f"Failed to restore {table}: {e}")
+                pass
 
     def execute(self, sql: str, params: Optional[Tuple] = None):
         """Execute SQL and return cursor"""

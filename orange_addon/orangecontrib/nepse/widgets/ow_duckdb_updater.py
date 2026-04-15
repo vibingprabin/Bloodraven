@@ -430,6 +430,16 @@ class OWDuckDBUpdater(OWBaseWidget):
         ctrl_row.layout().addWidget(self.run_btn, 1)
         ctrl_row.layout().addWidget(self.stop_btn)
 
+        self.repair_btn = QPushButton("Repair DB (Fix Corruption)")
+        self.repair_btn.setMinimumHeight(36)
+        self.repair_btn.setStyleSheet(
+            "background: #d32f2f; color: white; font-weight: bold; border-radius: 6px;"
+        )
+        self.repair_btn.clicked.connect(self._repair_db)
+
+        repair_row = gui.hBox(ctrl_box)
+        repair_row.layout().addWidget(self.repair_btn)
+
         self.pbar = QProgressBar()
         self.pbar.setVisible(False)
         tab1_layout.addWidget(self.pbar)
@@ -493,6 +503,7 @@ class OWDuckDBUpdater(OWBaseWidget):
             self.conn_label_s.setStyleSheet("color: #f57c00; font-weight: 600;")
             self.run_btn.setEnabled(False)
             self.run_btn_s.setEnabled(False)
+            self.repair_btn.setEnabled(False)
             self.Outputs.db_connection.send(None)
         else:
             self.db = connection
@@ -502,6 +513,7 @@ class OWDuckDBUpdater(OWBaseWidget):
             self.conn_label_s.setStyleSheet("color: #388e3c; font-weight: 600;")
             self.run_btn.setEnabled(True)
             self.run_btn_s.setEnabled(True)
+            self.repair_btn.setEnabled(True)
             self.Outputs.db_connection.send(self.db)
 
     def _set_quick_date(self, days):
@@ -539,6 +551,24 @@ class OWDuckDBUpdater(OWBaseWidget):
         self.log_box.verticalScrollBar().setValue(
             self.log_box.verticalScrollBar().maximum()
         )
+
+    def _repair_db(self):
+        if not self.db:
+            return
+        self._log("\n" + "=" * 40)
+        self._log("Attempting database and ART index repair...")
+        self._log("Deduplicating tables and rebuilding indices. Please wait.")
+        self.repair_btn.setEnabled(False)
+        self.run_btn.setEnabled(False)
+
+        try:
+            self.db.repair_database()
+            self._log("Repair successful! ART indices rebuilt.")
+        except Exception as e:
+            self._log(f"Repair failed: {e}")
+
+        self.repair_btn.setEnabled(True)
+        self.run_btn.setEnabled(True)
 
     def _run(self):
         if not self.db:
@@ -639,6 +669,10 @@ class OWDuckDBUpdater(OWBaseWidget):
                     df[col] = None
 
             insert_df = df[req_cols].copy()
+            insert_df = insert_df.dropna(subset=["contractId"])
+            insert_df = insert_df.drop_duplicates(
+                subset=["contractId", "symbol", "trade_date"]
+            )
 
             cursor = self.db.get_cursor()
             cursor.execute("BEGIN TRANSACTION")
@@ -681,9 +715,14 @@ class OWDuckDBUpdater(OWBaseWidget):
                     )
                 )
 
-                all_b = pd.concat([df_brokers, df_brokers_s]).drop_duplicates(
-                    subset=["broker_id"]
+                all_b = pd.concat([df_brokers, df_brokers_s])
+                all_b["broker_id"] = (
+                    pd.to_numeric(all_b["broker_id"], errors="coerce")
+                    .fillna(-1)
+                    .astype(int)
                 )
+                all_b = all_b[all_b["broker_id"] != -1]
+                all_b = all_b.drop_duplicates(subset=["broker_id"])
 
                 if not all_b.empty:
                     cursor.register("temp_brokers", all_b)
@@ -696,11 +735,35 @@ class OWDuckDBUpdater(OWBaseWidget):
                 pass
 
         except Exception as e:
+            err_str = str(e).lower()
             try:
                 self.db.get_cursor().execute("ROLLBACK")
             except:
                 pass
-            self._log(f"[{date_str}] DB Insert Error: {e}")
+            if any(
+                k in err_str
+                for k in [
+                    "art",
+                    "radix",
+                    "corrupt",
+                    "failed to delete all rows from index",
+                    "invalidated",
+                    "fatal",
+                ]
+            ):
+                self._log(
+                    f"[{date_str}] ART Index corruption detected! Original error: {e}"
+                )
+                self._log("Attempting auto-repair...")
+                try:
+                    self.db.repair_database()
+                    self._log(
+                        "Auto-repair complete. Skipping this batch, please re-run."
+                    )
+                except Exception as rep_e:
+                    self._log(f"Auto-repair failed: {rep_e}")
+            else:
+                self._log(f"[{date_str}] DB Insert Error: {e}")
 
     def _on_finished(self, ok, msg):
         self._log(f"\n{msg}")
