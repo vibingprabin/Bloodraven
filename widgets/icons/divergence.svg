@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3c72"/>
+      <stop offset="1" stop-color="#2a5298"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <!-- Price line (going up) -->
+  <polyline points="10,44 20,38 30,42 40,30 54,20" stroke="#43a047" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Volume line (going down - divergence) -->
+  <polyline points="10,28 20,32 30,30 40,38 54,46" stroke="#e53935" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Divergence indicator -->
+  <circle cx="54" cy="20" r="4" fill="#43a047"/>
+  <circle cx="54" cy="46" r="4" fill="#e53935"/>
+  <line x1="54" y1="24" x2="54" y2="42" stroke="#fff" stroke-width="1" stroke-dasharray="2,2" opacity="0.7"/>
+  <!-- Labels -->
+  <text x="10" y="16" font-size="7" fill="#43a047" font-family="Arial">P</text>
+  <text x="10" y="56" font-size="7" fill="#e53935" font-family="Arial">V</text>
+</svg>

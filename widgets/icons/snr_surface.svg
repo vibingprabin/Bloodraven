@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background with slight gradient effect approximation -->
+  <rect width="64" height="64" rx="12" fill="#1D9E75"/>
+  
+  <!-- Back / Lower layer (Noise) -->
+  <path d="M 10 52 L 24 40 L 38 46 L 54 30" fill="none" stroke="#60d0a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Middle layer -->
+  <path d="M 10 44 L 24 32 L 38 38 L 54 22" fill="none" stroke="#a0e8cf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Front / Top layer (Signal) -->
+  <path d="M 10 36 L 24 24 L 38 30 L 54 14" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Depth connectors (creating the 3D surface mesh illusion) -->
+  <line x1="24" y1="24" x2="24" y2="40" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="38" y1="30" x2="38" y2="46" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="54" y1="14" x2="54" y2="30" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2"/>
+  <line x1="10" y1="36" x2="10" y2="52" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="2,2"/>
+  
+  <!-- Highlight points on the Signal line -->
+  <circle cx="24" cy="24" r="3" fill="#ffffff"/>
+  <circle cx="38" cy="30" r="3" fill="#ffffff"/>
+  <circle cx="54" cy="14" r="4" fill="#ffcc00"/> <!-- Peak marker -->
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3c72"/>
+      <stop offset="1" stop-color="#2a5298"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <!-- Buy flow arrow (up) -->
+  <path d="M20 48 L20 20 L12 28 M20 20 L28 28" stroke="#43a047" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sell flow arrow (down) -->
+  <path d="M44 16 L44 44 L36 36 M44 44 L52 36" stroke="#e53935" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Balance bar -->
+  <rect x="30" y="50" width="4" height="8" rx="1" fill="#1976d2"/>
+  <!-- Flow indicators -->
+  <circle cx="20" cy="14" r="3" fill="#43a047"/>
+  <circle cx="44" cy="50" r="3" fill="#e53935"/>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3c72"/>
+      <stop offset="1" stop-color="#2a5298"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <!-- Community 1 (green cluster) -->
+  <circle cx="18" cy="20" r="10" fill="#43a047" opacity="0.3"/>
+  <circle cx="14" cy="18" r="4" fill="#43a047"/>
+  <circle cx="22" cy="16" r="3" fill="#43a047"/>
+  <circle cx="18" cy="24" r="3" fill="#43a047"/>
+  <!-- Community 2 (red cluster) -->
+  <circle cx="46" cy="20" r="10" fill="#e53935" opacity="0.3"/>
+  <circle cx="42" cy="18" r="3" fill="#e53935"/>
+  <circle cx="50" cy="16" r="4" fill="#e53935"/>
+  <circle cx="46" cy="24" r="3" fill="#e53935"/>
+  <!-- Community 3 (blue cluster) -->
+  <circle cx="32" cy="46" r="12" fill="#1976d2" opacity="0.3"/>
+  <circle cx="26" cy="44" r="4" fill="#1976d2"/>
+  <circle cx="38" cy="44" r="4" fill="#1976d2"/>
+  <circle cx="32" cy="50" r="3" fill="#1976d2"/>
+  <!-- Inter-community links -->
+  <line x1="22" y1="24" x2="26" y2="40" stroke="#fff" stroke-width="1" opacity="0.4"/>
+  <line x1="42" y1="24" x2="38" y2="40" stroke="#fff" stroke-width="1" opacity="0.4"/>
+  <line x1="26" y1="18" x2="38" y2="18" stroke="#fff" stroke-width="1" opacity="0.4"/>
+</svg>

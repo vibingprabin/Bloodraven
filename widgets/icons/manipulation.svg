@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3c72"/>
+      <stop offset="1" stop-color="#2a5298"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <!-- Warning triangle -->
+  <path d="M32 12 L52 48 L12 48 Z" fill="none" stroke="#e53935" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Exclamation mark -->
+  <rect x="29" y="22" width="6" height="16" rx="2" fill="#e53935"/>
+  <circle cx="32" cy="43" r="3" fill="#e53935"/>
+  <!-- Suspicious activity lines -->
+  <line x1="8" y1="20" x2="14" y2="26" stroke="#fff" stroke-width="2" opacity="0.5"/>
+  <line x1="56" y1="20" x2="50" y2="26" stroke="#fff" stroke-width="2" opacity="0.5"/>
+  <line x1="8" y1="26" x2="14" y2="20" stroke="#fff" stroke-width="2" opacity="0.5"/>
+  <line x1="56" y1="26" x2="50" y2="20" stroke="#fff" stroke-width="2" opacity="0.5"/>
+</svg>
