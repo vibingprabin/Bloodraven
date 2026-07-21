@@ -1,5 +1,6 @@
 import os
 import csv
+import logging
 import threading
 from pathlib import Path
 from typing import List, Tuple, Dict, Optional
@@ -7,6 +8,19 @@ from datetime import datetime
 
 import duckdb
 import pandas as pd
+
+# File-based logger for macro engine diagnostics (GUI app has no terminal)
+_log = logging.getLogger("macro_engine")
+_log.setLevel(logging.DEBUG)
+_fh = logging.FileHandler("macro_engine.log", mode="a", encoding="utf-8")
+_fh.setFormatter(logging.Formatter("%(asctime)s [%(levelname)s] %(message)s"))
+_log.handlers.clear()
+_log.addHandler(_fh)
+_log.info("=== macro_engine logger initialized ===")
+_log.info("Log file: %s", os.path.abspath("macro_engine.log"))
+
+# Re-export for use in widget code (GUI apps have no visible console)
+macro_logger = _log
 
 
 class NepseContext:
@@ -46,10 +60,18 @@ class DuckDBConnection:
                 self._main_conn.close()
             self._db_path = db_path
             self._main_conn = duckdb.connect(db_path)
+            # Fix IO Error: Failed to create directory "\\.tmp" by setting explicit temp dir
+            tmp_dir = os.path.join(os.path.dirname(db_path), f"{os.path.basename(db_path)}.tmp")
+            try:
+                os.makedirs(tmp_dir, exist_ok=True)
+                self._main_conn.execute(f"PRAGMA temp_directory='{tmp_dir}'")
+                self._main_conn.execute("PRAGMA memory_limit='4GB'")
+            except Exception as e:
+                import logging
+                logging.getLogger("macro_engine").error(f"Failed to set temp dir or memory limit: {e}")
             self._ensure_schema()
 
     def _ensure_schema(self):
-        """Ensure trades table exists"""
         self._main_conn.execute("""
             CREATE TABLE IF NOT EXISTS trades (
                 symbol VARCHAR,
@@ -64,6 +86,10 @@ class DuckDBConnection:
                 source_file VARCHAR
             )
         """)
+        
+        # Indices to massively speed up JOINs and filtering across 5M+ rows
+        self._main_conn.execute("CREATE INDEX IF NOT EXISTS idx_trades_symbol ON trades(symbol)")
+        self._main_conn.execute("CREATE INDEX IF NOT EXISTS idx_trades_date ON trades(trade_date)")
 
         self._main_conn.execute("""
             CREATE TABLE IF NOT EXISTS metadata (
@@ -85,48 +111,31 @@ class DuckDBConnection:
         """)
 
         self._main_conn.execute("""
-            CREATE TABLE IF NOT EXISTS companies (
+            CREATE TABLE IF NOT EXISTS sectors (
+                sector_id INTEGER PRIMARY KEY,
+                sector_name VARCHAR
+            )
+        """)
+
+        self._main_conn.execute("""
+            CREATE TABLE IF NOT EXISTS stocks (
                 symbol VARCHAR PRIMARY KEY,
-                company_name VARCHAR,
-                sector VARCHAR
+                core_capital BIGINT,
+                promoter_shares DOUBLE,
+                public_shares DOUBLE,
+                local DOUBLE,
+                listed_date DATE,
+                expired_date DATE,
+                sector_id INTEGER
             )
         """)
 
-        self._main_conn.execute("""
-            CREATE TABLE IF NOT EXISTS sharesansar_daily (
-                Date DATE,
-                Symbol VARCHAR,
-                Open DOUBLE,
-                High DOUBLE,
-                Low DOUBLE,
-                Close DOUBLE,
-                Volume BIGINT,
-                Turnover DOUBLE,
-                Change DOUBLE,
-                PercentChange DOUBLE,
-                Type VARCHAR,
-                source_file VARCHAR,
-                PRIMARY KEY (Symbol, Date)
-            )
-        """)
-
-        self._main_conn.execute("""
-            CREATE TABLE IF NOT EXISTS sharesansar_indices (
-                IndexID VARCHAR,
-                IndexName VARCHAR,
-                Date DATE,
-                index_value DOUBLE,
-                change DOUBLE,
-                percent_change DOUBLE,
-                Type VARCHAR,
-                source_file VARCHAR
-            )
-        """)
-
+        # daily_features: computed ML features per symbol per trading date
+        # Columns must match exactly what OWFeaturesManager inserts
         self._main_conn.execute("""
             CREATE TABLE IF NOT EXISTS daily_features (
-                symbol VARCHAR,
-                trade_date DATE,
+                symbol VARCHAR NOT NULL,
+                trade_date DATE NOT NULL,
                 close_price DOUBLE,
                 vwap DOUBLE,
                 total_volume BIGINT,
@@ -140,6 +149,84 @@ class DuckDBConnection:
                 PRIMARY KEY (symbol, trade_date)
             )
         """)
+
+        # bucket_cache: precomputed 15-min bucket metrics, persisted for closed trading days
+        self._main_conn.execute("""
+            CREATE TABLE IF NOT EXISTS bucket_cache (
+                symbol VARCHAR NOT NULL,
+                trade_date DATE NOT NULL,
+                bucket_15 TIMESTAMP NOT NULL,
+                n_trades INT,
+                total_volume BIGINT,
+                total_turnover DOUBLE,
+                close_price DOUBLE,
+                up_tick_volume BIGINT,
+                down_tick_volume BIGINT,
+                net_tick_volume INT,
+                large_trade_volume BIGINT,
+                small_trade_volume BIGINT,
+                large_trade_ratio DOUBLE,
+                median_trade_size DOUBLE,
+                max_single_trade_volume BIGINT,
+                avg_price DOUBLE,
+                bucket_ts VARCHAR,
+                large_threshold_used DOUBLE,
+                PRIMARY KEY (symbol, trade_date, bucket_15)
+            )
+        """)
+
+        # daily_broker_flows: pre-aggregated broker-level daily ledger for campaign forensics
+        self._main_conn.execute("""
+            CREATE TABLE IF NOT EXISTS daily_broker_flows (
+                trade_date DATE NOT NULL,
+                symbol VARCHAR NOT NULL,
+                broker_id VARCHAR NOT NULL,
+                buy_volume BIGINT,
+                sell_volume BIGINT,
+                net_volume BIGINT,
+                total_turnover DOUBLE,
+                PRIMARY KEY (trade_date, symbol, broker_id)
+            )
+        """)
+
+        # daily_bilateral_flows: exact flow exchanged directly between buyer and seller (for collusion graph)
+        self._main_conn.execute("""
+            CREATE TABLE IF NOT EXISTS daily_bilateral_flows (
+                trade_date DATE NOT NULL,
+                symbol VARCHAR NOT NULL,
+                buyer_broker_id VARCHAR NOT NULL,
+                seller_broker_id VARCHAR NOT NULL,
+                volume BIGINT,
+                amount DOUBLE,
+                PRIMARY KEY (trade_date, symbol, buyer_broker_id, seller_broker_id)
+            )
+        """)
+        self._main_conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_dbf_symbol_date
+            ON daily_broker_flows(symbol, trade_date)
+        """)
+        self._main_conn.execute("""
+            CREATE INDEX IF NOT EXISTS idx_dbilf_symbol_date
+            ON daily_bilateral_flows(symbol, trade_date)
+        """)
+
+        # Optimize pragma settings for bulk operations
+        self._main_conn.execute("PRAGMA memory_limit='1GB'")
+
+        # Tables that were renamed/removed in past versions — safe to drop if present
+        legacy_tables = [
+            "companies",
+            "sharehub_daily",
+            "sharesansar_daily",
+            "sharesansar_indices",
+            "holdings_delta_daily",
+            # NOTE: daily_features is NOT here — it is a live table managed by OWFeaturesManager
+        ]
+        for tbl in legacy_tables:
+            try:
+                self._main_conn.execute(f"DROP TABLE IF EXISTS {tbl}")
+            except Exception:
+                pass
 
     def get_cursor(self):
         """Get thread-local cursor for query execution"""
@@ -171,8 +258,8 @@ class DuckDBConnection:
         tables_to_repair = {
             "trades": "contractId, symbol, trade_date",
             "brokers": "broker_id",
-            "companies": "symbol",
-            "sharesansar_daily": "Symbol, Date",
+            "stocks": "symbol",
+            "sectors": "sector_id",
             "daily_features": "symbol, trade_date",
         }
 
@@ -266,11 +353,18 @@ def get_table_stats(conn: DuckDBConnection) -> Dict[str, int]:
 
 
 def get_symbols(conn: DuckDBConnection) -> List[str]:
-    """Get all unique symbols from trades table"""
-    result = conn.execute(
-        "SELECT DISTINCT symbol FROM trades ORDER BY symbol"
-    ).fetchall()
-    return [r[0] for r in result]
+    try:
+        result = conn.execute("SELECT symbol FROM stocks ORDER BY symbol").fetchall()
+
+        if not result:
+            sync_nepsetrading_data(conn)
+            result = conn.execute(
+                "SELECT symbol FROM stocks ORDER BY symbol"
+            ).fetchall()
+
+        return [r[0] for r in result]
+    except Exception:
+        return []
 
 
 def get_date_range(
@@ -348,41 +442,98 @@ def get_broker_map(conn: DuckDBConnection) -> Dict[str, str]:
         return {}
 
 
-def sync_companies(conn: DuckDBConnection) -> int:
-    """Fetch company info from ShareHub API and update the companies table"""
-    import requests
+# ─── nepsetrading.com stock/sector sync ─────────────────────────────────────
 
+_NEPSE_TRADING_API_URL = os.getenv(
+    "NEPSE_TRADING_API_URL",
+    "https://nepsetrading.com/api/chart-data",
+)
+_NEPSE_TRADING_PATH = (
+    "?path=%2Fstocks-listed%3Flimit%3D500%26equity_only%3Dtrue"
+)
+
+
+def sync_nepsetrading_data(conn: DuckDBConnection) -> int:
+    """Sync stocks + sectors from nepsetrading.com into the local DuckDB.
+
+    Fields mapped to existing schema:
+      issued_capital    → core_capital   (Rs 100 par value, same meaning)
+      promoter_percentage → promoter_shares (stored as % — matches free-float formula)
+      public_percentage → public_shares  (stored as % — matches free-float formula)
+      sub_index (uppercased) → sector_name
+      local / listed_date / expired_date → 0 / None / None (not provided by API)
+    """
     try:
+        import requests
+
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
         res = requests.get(
-            "https://sharehubnepal.com/live/api/v2/nepselive/home-page-data", timeout=10
+            _NEPSE_TRADING_API_URL + _NEPSE_TRADING_PATH,
+            headers=headers, timeout=(5.0, 15.0),
         )
-        data = res.json()
-        companies = data.get("liveCompanyData", [])
+        res.raise_for_status()
+        payload = res.json()
+        raw = payload.get("data", [])
 
-        records = []
-        for c in companies:
-            if c.get("symbol"):
-                records.append(
-                    (c.get("symbol"), c.get("securityName", ""), c.get("sector", ""))
-                )
+        # Filter out index instruments (BANKING, HYDROPOWER ticker rows, etc.)
+        # They have fullname=null and issued_capital=null
+        stocks_raw = [
+            r for r in raw
+            if r.get("symbol") and r.get("fullname") and r.get("issued_capital")
+        ]
 
-        if records:
-            cursor = conn.get_cursor()
-            cursor.execute("BEGIN TRANSACTION")
-            cursor.execute("DELETE FROM companies")
-            cursor.executemany("INSERT INTO companies VALUES (?, ?, ?)", records)
-            cursor.execute("COMMIT")
-            return len(records)
+        # Normalize sector names to uppercase (API returns mixed case e.g. "Others" / "OTHERS")
+        for r in stocks_raw:
+            if r.get("sub_index"):
+                r["sub_index"] = r["sub_index"].upper()
+
+        # Build sector name → sequential ID mapping (deterministic sort keeps
+        # IDs consistent across syncs within the same process session)
+        sector_names = sorted({
+            r["sub_index"] for r in stocks_raw if r.get("sub_index")
+        })
+        sector_map: dict[str, int] = {name: i + 1 for i, name in enumerate(sector_names)}
+        sector_records = [(v, k) for k, v in sector_map.items()]
+
+        stock_records = []
+        for s in stocks_raw:
+            stock_records.append((
+                s["symbol"],
+                int(s["issued_capital"]),                           # core_capital
+                float(s.get("promoter_percentage") or 0.0),        # stored as % to match old formula
+                float(s.get("public_percentage") or 0.0),          # stored as % to match old formula
+                0.0,                                               # local (not provided)
+                None,                                              # listed_date (not provided)
+                None,                                              # expired_date (not provided)
+                sector_map.get(s.get("sub_index") or ""),         # sector_id FK
+            ))
+
+        cursor = conn.get_cursor()
+        cursor.execute("BEGIN TRANSACTION")
+        if sector_records:
+            cursor.execute("DELETE FROM sectors")
+            cursor.executemany("INSERT INTO sectors VALUES (?, ?)", sector_records)
+        if stock_records:
+            cursor.execute("DELETE FROM stocks")
+            cursor.executemany(
+                "INSERT INTO stocks VALUES (?, ?, ?, ?, ?, ?, ?, ?)", stock_records
+            )
+        cursor.execute("COMMIT")
+        return len(stock_records)
     except Exception as e:
-        pass
-    return 0
+        print(f"Error syncing nepsetrading data: {e}")
+        return 0
+
+
+
 
 
 def get_sectors(conn: DuckDBConnection) -> List[str]:
-    """Get unique sectors from companies table"""
     try:
         res = conn.execute(
-            "SELECT DISTINCT sector FROM companies WHERE sector IS NOT NULL AND sector != '' ORDER BY sector"
+            "SELECT DISTINCT sector_name FROM sectors WHERE sector_name IS NOT NULL AND sector_name != '' ORDER BY sector_name"
         ).fetchall()
         return [r[0] for r in res]
     except:
@@ -390,12 +541,15 @@ def get_sectors(conn: DuckDBConnection) -> List[str]:
 
 
 def get_company_map(conn: DuckDBConnection) -> Dict[str, dict]:
-    """Get symbol to company details mapping"""
     try:
         res = conn.execute(
-            "SELECT symbol, company_name, sector FROM companies"
+            """
+            SELECT s.symbol, sec.sector_name 
+            FROM stocks s
+            LEFT JOIN sectors sec ON s.sector_id = sec.sector_id
+            """
         ).fetchall()
-        return {r[0]: {"name": r[1], "sector": r[2]} for r in res}
+        return {r[0]: {"name": r[0], "sector": r[1] or ""} for r in res}
     except:
         return {}
 
@@ -493,15 +647,20 @@ def import_csv_to_duckdb(
         cursor.execute("BEGIN TRANSACTION")
 
         try:
+            cursor.register("temp_df", df)
+
+            # Delete any existing rows for this exact symbol and date to prevent duplicates
             cursor.execute(
-                "DELETE FROM trades WHERE symbol = ? AND trade_date = ?", (symbol, date)
+                "DELETE FROM trades WHERE symbol = ? AND trade_date = ?",
+                (symbol, date),
             )
 
-            cursor.register("temp_df", df)
-            cursor.execute("""
-                INSERT INTO trades 
-                SELECT * FROM temp_df
-            """)
+            # Insert the new rows directly
+            cursor.execute(
+                "INSERT INTO trades (symbol, trade_date, contractId, buyerMemberId, sellerMemberId, contractQuantity, contractRate, contractAmount, tradeTime, source_file) "
+                "SELECT symbol, trade_date, contractId, buyerMemberId, sellerMemberId, contractQuantity, contractRate, contractAmount, tradeTime, source_file "
+                "FROM temp_df"
+            )
 
             cursor.execute("COMMIT")
 
@@ -533,3 +692,95 @@ def update_metadata(
     """,
         (symbol, date, status, total_trades, note, datetime.now(), ""),
     )
+
+
+def compute_free_float_map(conn: DuckDBConnection) -> Dict[str, int]:
+    """Compute free float shares for each symbol.
+
+    NEPSE par value is Rs 100. Total shares = core_capital / 100.
+    Free float shares = total_shares * public_shares / 100.
+    Returns dict {symbol: free_float_shares}.
+    """
+    try:
+        df = conn.query_df("""
+            SELECT symbol, core_capital, public_shares
+            FROM stocks
+            WHERE core_capital IS NOT NULL AND public_shares IS NOT NULL
+        """)
+        result = {}
+        for _, r in df.iterrows():
+            total_shares = int(r["core_capital"]) // 100
+            free_float = int(total_shares * float(r["public_shares"]) / 100.0)
+            result[r["symbol"]] = free_float
+        return result
+    except Exception:
+        return {}
+
+
+def ensure_macro_store(conn: DuckDBConnection):
+    """Populate daily_broker_flows incrementally from raw trades.
+
+    Idempotent — only processes dates not yet in the table.
+    Call once per scan session to keep the broker ledger current.
+    """
+    try:
+        last = conn.execute(
+            "SELECT COALESCE(MAX(trade_date), '2000-01-01') FROM daily_broker_flows"
+        ).fetchone()
+        if last is None:
+            return
+        last_date = str(last[0])
+        conn.execute("""
+            INSERT INTO daily_broker_flows
+            (trade_date, symbol, broker_id, buy_volume, sell_volume, net_volume, total_turnover)
+            SELECT trade_date, symbol, broker_id,
+                   SUM(buy_volume) AS buy_volume,
+                   SUM(sell_volume) AS sell_volume,
+                   SUM(net_volume) AS net_volume,
+                   SUM(turnover) AS total_turnover
+            FROM (
+                SELECT trade_date, symbol, buyerMemberId AS broker_id,
+                       contractQuantity AS buy_volume, 0 AS sell_volume,
+                       contractQuantity AS net_volume,
+                       contractAmount AS turnover
+                FROM trades
+                WHERE trade_date > ? AND buyerMemberId IS NOT NULL AND buyerMemberId != ''
+                UNION ALL
+                SELECT trade_date, symbol, sellerMemberId AS broker_id,
+                       0 AS buy_volume, contractQuantity AS sell_volume,
+                       -contractQuantity AS net_volume,
+                       contractAmount AS turnover
+                FROM trades
+                WHERE trade_date > ? AND sellerMemberId IS NOT NULL AND sellerMemberId != ''
+            ) sub
+            GROUP BY trade_date, symbol, broker_id
+            ON CONFLICT (trade_date, symbol, broker_id) DO UPDATE SET
+                buy_volume = EXCLUDED.buy_volume,
+                sell_volume = EXCLUDED.sell_volume,
+                net_volume = EXCLUDED.net_volume,
+                total_turnover = EXCLUDED.total_turnover
+        """, (last_date, last_date))
+
+        # daily_bilateral_flows: exact bilateral flow
+        last_b_res = conn.execute("SELECT COALESCE(MAX(trade_date), '2000-01-01') FROM daily_bilateral_flows").fetchone()
+        last_b = str(last_b_res[0]) if last_b_res else '2000-01-01'
+        _log.info(f"[bilateral_flows] backfilling from {last_b}...")
+        conn.execute("""
+            INSERT INTO daily_bilateral_flows
+            (trade_date, symbol, buyer_broker_id, seller_broker_id, volume, amount)
+            SELECT trade_date, symbol, buyerMemberId, sellerMemberId,
+                   SUM(contractQuantity) as volume,
+                   SUM(contractAmount) as amount
+            FROM trades
+            WHERE trade_date > ? 
+              AND buyerMemberId IS NOT NULL AND buyerMemberId != ''
+              AND sellerMemberId IS NOT NULL AND sellerMemberId != ''
+            GROUP BY trade_date, symbol, buyerMemberId, sellerMemberId
+            ON CONFLICT (trade_date, symbol, buyer_broker_id, seller_broker_id) DO UPDATE SET
+                volume = EXCLUDED.volume,
+                amount = EXCLUDED.amount
+        """, (last_b,))
+        _log.info(f"[bilateral_flows] backfill complete")
+
+    except Exception as e:
+        _log.error("MACRO STORE ERROR", exc_info=True)

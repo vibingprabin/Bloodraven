@@ -1,4 +1,5 @@
 import json
+import os
 import requests
 import pandas as pd
 import numpy as np
@@ -19,10 +20,10 @@ from AnyQt.QtWidgets import (
     QLabel,
 )
 from Orange.widgets import gui
-from Orange.widgets.widget import OWWidget, Output
+from Orange.widgets.widget import OWWidget, Input, Output
 from Orange.widgets.utils.concurrent import ThreadExecutor, FutureWatcher
 from Orange.data import Table
-from Orange.data.pandas_compat import table_from_frame
+from Orange.data.pandas_compat import table_from_frame, table_to_frame
 
 STYLE_TABLE = """
 QTableWidget {
@@ -88,10 +89,13 @@ class OWLivePlayground(OWWidget):
     description = (
         "Live floorsheet analysis for bulk trades and potential last second circuits"
     )
-    icon = "icons/category.svg"  # Using default for now
+    icon = "icons/community.svg"
     priority = 100
     category = "NEPSE"
     want_main_area = True
+
+    class Inputs:
+        glance_data = Input("Glance Data", Table)
 
     class Outputs:
         bulk_trades = Output("Reconstructed Bulk Trades", Table)
@@ -116,6 +120,7 @@ class OWLivePlayground(OWWidget):
         self.poll_timer.timeout.connect(self._on_poll_timeout)
 
         self.raw_df = pd.DataFrame()
+        self.glance_df = None
 
         self._setup_gui()
 
@@ -214,6 +219,14 @@ class OWLivePlayground(OWWidget):
         self.table_circuit.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch)
         layout.addWidget(self.table_circuit)
 
+    @Inputs.glance_data
+    def set_glance_data(self, data):
+        if data is not None:
+            self.glance_df = table_to_frame(data, include_metas=True)
+        else:
+            self.glance_df = None
+        self._process_bulk_trades()
+
     def _update_status_label(self, status_text, new_trades_count=0):
         current_time = datetime.datetime.now().strftime("%H:%M:%S")
         label_text = (
@@ -286,7 +299,8 @@ class OWLivePlayground(OWWidget):
         }
 
         def fetch_page(page):
-            url = f"https://sharehubnepal.com/live/api/v2/floorsheet?Size={page_size}&page={page}"
+            base = os.getenv("SHAREHUB_API_BASE_URL", "https://sharehubnepal.com/live/api/v2")
+            url = f"{base}/floorsheet?Size={page_size}&page={page}"
             try:
                 res = requests.get(url, headers=headers, timeout=15)
                 res.raise_for_status()
@@ -469,6 +483,40 @@ class OWLivePlayground(OWWidget):
             .reset_index()
         )
 
+        if self.glance_df is not None and not self.glance_df.empty:
+            avail_cols = self.glance_df.columns.tolist()
+
+            if "Symbol" in avail_cols:
+                cols_to_extract = ["Symbol"]
+
+                has_wgd = "WGD" in avail_cols
+                if has_wgd:
+                    cols_to_extract.append("WGD")
+
+                has_p1 = "P1 Gini" in avail_cols
+                if has_p1:
+                    cols_to_extract.append("P1 Gini")
+
+                glance_subset = self.glance_df[cols_to_extract].copy()
+                glance_subset.rename(columns={"Symbol": "symbol"}, inplace=True)
+                grouped = pd.merge(grouped, glance_subset, on="symbol", how="left")
+
+                if has_wgd:
+                    grouped["WGD"] = grouped["WGD"].fillna(0.0)
+                else:
+                    grouped["WGD"] = 0.0
+
+                if has_p1:
+                    grouped["P1 Gini"] = grouped["P1 Gini"].fillna(0.0)
+                else:
+                    grouped["P1 Gini"] = 0.0
+            else:
+                grouped["WGD"] = 0.0
+                grouped["P1 Gini"] = 0.0
+        else:
+            grouped["WGD"] = 0.0
+            grouped["P1 Gini"] = 0.0
+
         grouped.sort_values("total_bulk_amount", ascending=False, inplace=True)
 
         self._populate_bulk_table(grouped)
@@ -493,6 +541,8 @@ class OWLivePlayground(OWWidget):
             "Sell Bulk (Rs)",
             "Largest Block",
             "Block Count",
+            "WGD",
+            "P1 Gini",
         ]
         self.table_bulk.setColumnCount(len(cols))
         self.table_bulk.setHorizontalHeaderLabels(cols)
@@ -523,6 +573,12 @@ class OWLivePlayground(OWWidget):
             )
             self.table_bulk.setItem(
                 row, 6, NumericItem(int(data["block_count"]), is_currency=False)
+            )
+            self.table_bulk.setItem(
+                row, 7, NumericItem(float(data["WGD"]), is_currency=False)
+            )
+            self.table_bulk.setItem(
+                row, 8, NumericItem(float(data["P1 Gini"]), is_currency=False)
             )
         self.table_bulk.setSortingEnabled(True)
 

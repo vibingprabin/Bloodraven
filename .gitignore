@@ -1,1 +1,5 @@
 floorsheet/
+nepse-mcp/duckdb/
+bloodraven.duckdb
+data/
+.env
